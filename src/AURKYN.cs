@@ -13,7 +13,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace ResPilot
+namespace AURKYN
 {
     // ================= 系统接口 =================
     public static class Native
@@ -372,25 +372,32 @@ namespace ResPilot
 
         public static string Dir()
         {
-            string d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ResPilot");
-            string legacy = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Delta" + "ResAuto");
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string d = Path.Combine(local, "AURKYN");
+            string[] legacyNames = new string[] { "ResPilot", "Delta" + "ResAuto" };
             try
             {
-                if (!Directory.Exists(d) && Directory.Exists(legacy))
+                if (!Directory.Exists(d))
                 {
-                    Directory.CreateDirectory(d);
-                    foreach (string name in new string[] { "settings.ini", "settings.ini.bak", "show.flag" })
+                    for (int li = 0; li < legacyNames.Length; li++)
                     {
-                        string src = Path.Combine(legacy, name);
-                        if (File.Exists(src)) File.Copy(src, Path.Combine(d, name), true);
-                    }
-                    string oldBackup = Path.Combine(legacy, "backup");
-                    string newBackup = Path.Combine(d, "backup");
-                    if (Directory.Exists(oldBackup))
-                    {
-                        Directory.CreateDirectory(newBackup);
-                        foreach (string src in Directory.GetFiles(oldBackup, "*.ini"))
-                            File.Copy(src, Path.Combine(newBackup, Path.GetFileName(src)), true);
+                        string legacy = Path.Combine(local, legacyNames[li]);
+                        if (!Directory.Exists(legacy)) continue;
+                        Directory.CreateDirectory(d);
+                        foreach (string name in new string[] { "settings.ini", "settings.ini.bak", "show.flag" })
+                        {
+                            string src = Path.Combine(legacy, name);
+                            if (File.Exists(src)) File.Copy(src, Path.Combine(d, name), true);
+                        }
+                        string oldBackup = Path.Combine(legacy, "backup");
+                        string newBackup = Path.Combine(d, "backup");
+                        if (Directory.Exists(oldBackup))
+                        {
+                            Directory.CreateDirectory(newBackup);
+                            foreach (string src in Directory.GetFiles(oldBackup, "*.ini"))
+                                File.Copy(src, Path.Combine(newBackup, Path.GetFileName(src)), true);
+                        }
+                        break;
                     }
                 }
             }
@@ -1615,80 +1622,23 @@ namespace ResPilot
             }
         }
 
-        // 内置字体随 exe 分发：解压到本地后注册给 GDI，任何电脑、任何缩放比都是同一套字形，
-        // 并且文字按“整数设备像素”栅格化，不会因为缩放矩阵而发虚
-        public static readonly string FontDir = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "ResPilot", "fonts");
-
-        static readonly string[] fontFiles = new string[] { "mis_r.ttf", "mis_m.ttf" };
-
-        public static readonly System.Drawing.Text.PrivateFontCollection UiFonts =
-            new System.Drawing.Text.PrivateFontCollection();
-
-        static readonly bool fontsReady = PrepareFonts();
-
-        static bool PrepareFonts()
-        {
-            try
-            {
-                System.IO.Directory.CreateDirectory(FontDir);
-                System.Reflection.Assembly asm = typeof(UC).Assembly;
-                bool ok = true;
-                foreach (string n in fontFiles)
-                {
-                    string dst = System.IO.Path.Combine(FontDir, n);
-                    using (System.IO.Stream s = asm.GetManifestResourceStream(n))
-                    {
-                        if (s == null) { ok = false; continue; }
-                        bool need = true;
-                        if (System.IO.File.Exists(dst))
-                            need = new System.IO.FileInfo(dst).Length != s.Length;
-                        if (need)
-                        {
-                            byte[] buf = new byte[s.Length];
-                            s.Read(buf, 0, buf.Length);
-                            System.IO.File.WriteAllBytes(dst, buf);
-                        }
-                    }
-                    if (System.IO.File.Exists(dst))
-                    {
-                        AddFontResourceEx(dst, 0x10, IntPtr.Zero);
-                        try { UiFonts.AddFontFile(dst); } catch { ok = false; }
-                    }
-                }
-                return ok && UiFonts.Families.Length > 0;
-            }
-            catch { return false; }
-        }
-
+        // 统一使用 Windows 自带字体，不随安装包分发第三方字体文件。
+        // 这样界面不依赖 MiSans，也不再涉及字体子集的再分发授权。
         public static Font F(string fam, float size, FontStyle st)
         {
-            try
-            {
-                foreach (FontFamily ff in UiFonts.Families)
-                    if (string.Equals(ff.Name, fam, StringComparison.OrdinalIgnoreCase))
-                        return new Font(ff, size, st, GraphicsUnit.Point);
-            }
-            catch { }
-            try
-            {
-                Font nf = new Font(fam, size, st, GraphicsUnit.Point);
-                if (string.Equals(nf.FontFamily.Name, fam, StringComparison.OrdinalIgnoreCase)) return nf;
-                nf.Dispose();
-            }
+            try { return new Font(fam, size, st, GraphicsUnit.Point); }
             catch { }
             try { return new Font("微软雅黑", size, st, GraphicsUnit.Point); }
             catch { return new Font(FontFamily.GenericSansSerif, size, st, GraphicsUnit.Point); }
         }
 
-        public static readonly Font Title = F("MiSans Medium", 15f, FontStyle.Regular);
-        public static readonly Font Big = F("MiSans", 14f, FontStyle.Regular);
-        public static readonly Font Body = F("MiSans", 10.5f, FontStyle.Regular);
-        public static readonly Font Med = F("MiSans Medium", 10.5f, FontStyle.Regular);
-        public static readonly Font Small = F("MiSans", 9.6f, FontStyle.Regular);
-        public static readonly Font Tiny = F("MiSans", 9.1f, FontStyle.Regular);
-        public static readonly Font BtnF = F("MiSans Medium", 11f, FontStyle.Regular);
+        public static readonly Font Title = F("Microsoft YaHei UI", 15f, FontStyle.Regular);
+        public static readonly Font Big = F("Microsoft YaHei UI", 14f, FontStyle.Regular);
+        public static readonly Font Body = F("Microsoft YaHei UI", 10.5f, FontStyle.Regular);
+        public static readonly Font Med = F("Microsoft YaHei UI", 10.5f, FontStyle.Regular);
+        public static readonly Font Small = F("Microsoft YaHei UI", 9.6f, FontStyle.Regular);
+        public static readonly Font Tiny = F("Microsoft YaHei UI", 9.1f, FontStyle.Regular);
+        public static readonly Font BtnF = F("Microsoft YaHei UI", 11f, FontStyle.Regular);
 
         public static GraphicsPath Round(Rectangle r, int rad)
         {
@@ -1779,8 +1729,6 @@ namespace ResPilot
         static extern int SetBkMode(IntPtr hdc, int mode);
         [System.Runtime.InteropServices.DllImport("gdi32.dll")]
         static extern int SetTextColor(IntPtr hdc, int color);
-        [System.Runtime.InteropServices.DllImport("gdi32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-        static extern int AddFontResourceEx(string name, int fl, IntPtr res);
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
         static extern int DrawText(IntPtr hdc, string text, int count, ref RECT rect, int flags);
 
@@ -2529,7 +2477,7 @@ namespace ResPilot
             dev = cfg.DisplayDevice != null && cfg.DisplayDevice.Length > 0 ? cfg.DisplayDevice : Native.PrimaryDevice();
             if (dev == null) dev = @"\\.\DISPLAY1";
 
-            Text = "ResPilot";
+            Text = "AURKYN";
             AutoScaleMode = AutoScaleMode.None;      // 手动按 DPI 缩放，绝不让 WinForms 自己按字体算
             FormBorderStyle = FormBorderStyle.None;
             StartPosition = FormStartPosition.CenterScreen;
@@ -2983,7 +2931,7 @@ namespace ResPilot
                 g.FillRectangle(ab, 20, 15, 3, 26);
             using (SolidBrush ab2 = new SolidBrush(Color.FromArgb(UC.Light ? 130 : 96, UC.Accent)))
                 g.FillRectangle(ab2, 20, 45, 3, 12);
-            UC.Text(g, "ResPilot", UC.Title, new Rectangle(31, 14, 260, 28), UC.Ink,
+            UC.Text(g, "AURKYN", UC.Title, new Rectangle(31, 14, 260, 28), UC.Ink,
                 TextFormatFlags.VerticalCenter);
             UC.Text(g, "桌面分辨率 · 全自动切换", UC.Tiny, new Rectangle(31, 44, 270, 14), UC.Ink3,
                 TextFormatFlags.VerticalCenter);
@@ -4092,7 +4040,7 @@ namespace ResPilot
             }
             catch { }
             if (tray.Icon == null) tray.Icon = SystemIcons.Application;
-            tray.Text = "ResPilot · 自动监听中";
+            tray.Text = "AURKYN · 自动监听中";
             tray.Visible = true;
             tray.DoubleClick += delegate { EnsurePanel(); };
 
@@ -4172,7 +4120,7 @@ namespace ResPilot
             try
             {
                 if (Context == null || Context.Tray == null) return;
-                Context.Tray.BalloonTipTitle = "ResPilot";
+                Context.Tray.BalloonTipTitle = "AURKYN";
                 Context.Tray.BalloonTipText = text;
                 Context.Tray.ShowBalloonTip(2500);
             }
@@ -4185,7 +4133,7 @@ namespace ResPilot
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = "https://github.com/Van1sh-LDu/ResPilot/issues/new/choose",
+                    FileName = "https://github.com/Van1sh-LDu/AURKYN/issues/new/choose",
                     UseShellExecute = true
                 });
             }
@@ -4203,7 +4151,7 @@ namespace ResPilot
             try
             {
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false))
-                    return k != null && k.GetValue("ResPilot") != null;
+                    return k != null && k.GetValue("AURKYN") != null;
             }
             catch { return false; }
         }
@@ -4215,8 +4163,8 @@ namespace ResPilot
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
                 {
                     if (k == null) return;
-                    if (on) k.SetValue("ResPilot", "\"" + Application.ExecutablePath + "\" --bg");
-                    else k.DeleteValue("ResPilot", false);
+                    if (on) k.SetValue("AURKYN", "\"" + Application.ExecutablePath + "\" --bg");
+                    else k.DeleteValue("AURKYN", false);
                 }
             }
             catch { }
@@ -4246,7 +4194,7 @@ namespace ResPilot
                 try
                 {
                     MessageBox.Show("程序遇到错误：" + ex.Message + "\r\n\r\n日志已记录到：\r\n" + path,
-                        "ResPilot", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        "AURKYN", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 catch { }
             }
@@ -4329,7 +4277,7 @@ namespace ResPilot
             }
 
             bool created;
-            Mutex mtx = new Mutex(true, "ResPilot_SingleInstance_v1", out created);
+            Mutex mtx = new Mutex(true, "AURKYN_SingleInstance_v1", out created);
             if (!created)
             {
                 try { File.WriteAllText(Settings.ShowFlag(), "1"); } catch { }

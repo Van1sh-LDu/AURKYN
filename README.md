@@ -1,14 +1,14 @@
-# ResPilot · 分辨率自动巡航
+# AURKYN · 游戏分辨率自动切换
 
 Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上屏幕、想在全屏无边框下用 1K 拉满帧率的玩家；对习惯 4:3 的 FPS 玩家也很友好。
 
 进游戏自动切到设定的游戏分辨率、画面比例与刷新率：原生 4K/2K 屏，想在全屏无边框下用 1920×1080（1K）拉满帧率；习惯 4:3 拉伸的玩家，也能直接选 4:3 比例。退出后默认恢复屏幕最高分辨率，刷新率、缩放和布局也一并还原。游戏分辨率、画面比例、刷新率、恢复方式、主题都可自定义。
 
-**[打开 ResPilot 官网 →](https://van1sh-ldu.github.io/ResPilot/)** — 功能说明、真实界面截图与下载入口。
+**[打开 AURKYN 官网 →](https://van1sh-ldu.github.io/AURKYN/)** — 功能说明、真实界面截图与下载入口。
 
-![ResPilot 米白主题](docs/screenshot-cream.png)
+![AURKYN 米白主题](docs/screenshot-cream.png)
 
-**官网**：[van1sh-ldu.github.io/ResPilot](https://van1sh-ldu.github.io/ResPilot/) · **下载**：[最新 Release](../../releases/latest) · **反馈**：[GitHub Issues](../../issues) · **版权**：[保留所有权利](COPYRIGHT.md)
+**官网**：[van1sh-ldu.github.io/AURKYN](https://van1sh-ldu.github.io/AURKYN/) · **下载**：[最新 Release](../../releases/latest) · **反馈**：[GitHub Issues](../../issues) · **版权**：[保留所有权利](COPYRIGHT.md)
 
 ## 适合谁
 
@@ -35,8 +35,8 @@ Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上
 
 | 文件 | 用途 |
 | --- | --- |
-| `ResPilot_v1.4.0_setup.exe` | 安装版，双击安装，默认装到 `%LOCALAPPDATA%\Programs\ResPilot`，不需要管理员权限 |
-| `ResPilot_v1.4.0_portable.exe` | 便携版，免安装，直接运行 |
+| `AURKYN_v1.4.1_setup.exe` | 安装版，双击安装，默认装到 `%LOCALAPPDATA%\Programs\AURKYN`，不需要管理员权限 |
+| `AURKYN_v1.4.1_portable.exe` | 便携版，免安装，直接运行 |
 | `SHA256SUMS.txt` | 发布包 SHA256，下载后可核对 |
 
 > 当前 Release 使用 ASCII 文件名；安装包未做代码签名，首次运行可能触发 Windows SmartScreen。介意的话可以先用源码自行构建，或核对 SHA256 后再运行。
@@ -85,7 +85,7 @@ Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上
 
 ## 配置与备份
 
-配置目录 `%LOCALAPPDATA%\ResPilot`：
+配置目录 `%LOCALAPPDATA%\AURKYN`：
 
 ```text
 settings.ini          当前配置
@@ -93,7 +93,6 @@ settings.ini.bak      上一版
 backup\               历史备份（settings-时间.ini / install-时间.ini）
 auto.log              运行日志
 crash.log             崩溃日志（发生才生成）
-fonts\                内嵌字体解压缓存
 ```
 
 读取顺序：`settings.ini` → `.bak` → `backup\` 最新一份 → 内置默认值。写入时只有内容变化才备份，最多保留 10 份。
@@ -104,7 +103,7 @@ fonts\                内嵌字体解压缓存
 
 安装器是自绘的单文件 EXE，内嵌程序、卸载器和 SHA256 清单：
 
-- 默认安装到 `%LOCALAPPDATA%\Programs\ResPilot`，普通权限
+- 默认安装到 `%LOCALAPPDATA%\Programs\AURKYN`，普通权限
 - 可选桌面快捷方式、开机自启、安装后立即运行
 - 安装前备份已有配置到 `backup\install-时间.ini`
 - 释放前后各做一次 SHA256 校验，不一致会中止
@@ -113,7 +112,7 @@ fonts\                内嵌字体解压缓存
 静默参数：
 
 ```text
-ResPilot_v1.4.0_setup.exe /S /D=C:\Path /NOSHORTCUT /NOAUTOSTART /NORUN
+AURKYN_v1.4.1_setup.exe /S /D=C:\Path /NOSHORTCUT /NOAUTOSTART /NORUN
 uninstall.exe /S [/DELCONFIG]
 ```
 
@@ -131,21 +130,21 @@ Get-Content manifest.sha256 | ForEach-Object {
 需要 Windows + .NET Framework 4.x（系统自带 `csc.exe` 即可），不需要 Visual Studio。
 
 ```powershell
-git clone https://github.com/Van1sh-LDu/ResPilot.git
-cd ResPilot
-powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
+git clone https://github.com/Van1sh-LDu/AURKYN.git
+cd AURKYN
+pwsh -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
-产物在 `dist\`：主程序、卸载器、安装器和 `SHA256SUMS.txt`。构建脚本会编译主程序（内嵌图标/字体/背景）→ 编译卸载器 → 生成清单 → 编译安装器（内嵌全部 payload）→ 计算安装包哈希。
+产物在 `dist\`：主程序、卸载器、安装器和 `SHA256SUMS.txt`。构建脚本会编译主程序（内嵌图标/背景）→ 编译卸载器 → 生成清单 → 编译安装器（内嵌全部 payload）→ 计算安装包哈希。
 
 ## 项目结构
 
 ```text
-src\ResPilot.cs      主程序
+src\AURKYN.cs      主程序
 src\Installer.cs         安装器
 src\Uninstaller.cs       卸载器
 src\VersionInfo.cs       程序集版本信息
-res\                     图标、清单、MiSans 字体子集、背景图
+res\                     图标、清单、背景图
 tools\build.ps1          一键构建
 docs\                    界面截图与发布说明
 README-installed.txt     安装包内说明
@@ -154,7 +153,7 @@ settings.example.ini     配置示例
 
 ## 第三方资源
 
-主程序内嵌了 MiSans 字体子集，仓库 `res\` 下还有图标和背景图。本项目许可证只覆盖本项目代码，不覆盖这些第三方资源；使用与再分发前请阅读 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+主程序使用 Windows 自带字体，不随安装包分发第三方字体文件；仓库 `res\` 下只有图标和背景图。本项目许可证只覆盖本项目代码，不覆盖这些资源；使用与再分发前请阅读 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## 参与
 

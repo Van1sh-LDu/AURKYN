@@ -1,5 +1,5 @@
-ResPilot v1.4.0
-桌面分辨率自动切换工具 · 冷渡-Van1sh
+AURKYN v1.4.1
+游戏分辨率自动切换工具 · 冷渡-Van1sh
 
 一、它是做什么的
   监测指定游戏进程。游戏启动后，把桌面分辨率（和刷新率）切成你设定的“游戏模式”；
@@ -22,7 +22,8 @@ ResPilot v1.4.0
   选“跟随系统”＝沿用当前桌面刷新率。选了具体 Hz 后，判断“是否已切换”会同时比较分辨率与刷新率。
 
 五、配置与备份（重点）
-  配置目录：%LOCALAPPDATA%\ResPilot
+  配置目录：%LOCALAPPDATA%\AURKYN
+    首次启动会自动迁移旧版本目录里的 settings.ini 与备份。
     settings.ini          当前配置
     settings.ini.bak      上一次的配置
     backup\               历史备份（settings-时间.ini，最多保留 10 份；安装升级时另有 install-时间.ini）
@@ -32,7 +33,7 @@ ResPilot v1.4.0
   写入配置时，只有内容真的变了才会先备份旧文件，避免刷屏式备份。
 
 六、卸载
-  在 Windows“设置 → 应用”里找到“ResPilot”卸载，或运行安装目录下的 uninstall.exe。
+  在 Windows“设置 → 应用”里找到“AURKYN”卸载，或运行安装目录下的 uninstall.exe。
   卸载默认保留配置与备份；需要彻底清理时勾选“同时删除配置与备份”。
 
 七、文件完整性
@@ -45,7 +46,7 @@ ResPilot v1.4.0
     }
 
 八、源码与授权
-  源码与构建脚本随发布包提供。ResPilot 为专有作品，保留所有权利；未经书面许可，
+  源码与构建脚本随发布包提供。AURKYN 为专有作品，保留所有权利；未经书面许可，
   禁止二次开发、再发布、再分发或商用。详见 LICENSE.txt 与 COPYRIGHT.md。
 
 九、常见问题

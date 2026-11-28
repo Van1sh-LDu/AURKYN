@@ -13,18 +13,18 @@ namespace DeltaResUninstall
 {
     static class Info
     {
-        public const string AppName = "ResPilot";
-        public const string ExeName = "ResPilot.exe";
-        public const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ResPilot";
-        public const string RunValue = "ResPilot";
-        public const string LogPath = @"%TEMP%\ResPilot_uninstall.log";
+        public const string AppName = "AURKYN";
+        public const string ExeName = "AURKYN.exe";
+        public const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AURKYN";
+        public const string RunValue = "AURKYN";
+        public const string LogPath = @"%TEMP%\AURKYN_uninstall.log";
     }
 
     static class Core
     {
         public static string CfgDir()
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ResPilot");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AURKYN");
         }
 
         // 只删安装清单里的文件，避免用户把程序装进已有目录时误删其他文件
@@ -74,10 +74,14 @@ namespace DeltaResUninstall
         {
             try
             {
-                Process[] ps = Process.GetProcessesByName("ResPilot");
-                for (int i = 0; i < ps.Length; i++)
+                string[] names = new string[] { "AURKYN", "ResPilot", "自动检测分辨率" };
+                for (int n = 0; n < names.Length; n++)
                 {
-                    try { ps[i].Kill(); ps[i].WaitForExit(3000); } catch { }
+                    Process[] ps = Process.GetProcessesByName(names[n]);
+                    for (int i = 0; i < ps.Length; i++)
+                    {
+                        try { ps[i].Kill(); ps[i].WaitForExit(3000); } catch { }
+                    }
                 }
             }
             catch { }
@@ -85,14 +89,22 @@ namespace DeltaResUninstall
 
         public static void DropShortcuts()
         {
-            try
+            string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+            try { File.Delete(Path.Combine(desk, Info.AppName + ".lnk")); } catch { }
+            foreach (string old in new string[] { "ResPilot", "Delta" + "ResAuto", "自动检测分辨率" })
             {
-                File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Info.AppName + ".lnk"));
+                try { File.Delete(Path.Combine(desk, old + ".lnk")); } catch { }
+                try
+                {
+                    string d = Path.Combine(programs, old);
+                    if (Directory.Exists(d)) Directory.Delete(d, true);
+                }
+                catch { }
             }
-            catch { }
             try
             {
-                string d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "ResPilot");
+                string d = Path.Combine(programs, "AURKYN");
                 if (Directory.Exists(d)) Directory.Delete(d, true);
             }
             catch { }
@@ -103,12 +115,19 @@ namespace DeltaResUninstall
             try
             {
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
-                    if (k != null) k.DeleteValue(Info.RunValue, false);
+                    if (k != null)
+                    {
+                        k.DeleteValue(Info.RunValue, false);
+                        k.DeleteValue("ResPilot", false);
+                        k.DeleteValue("Delta" + "ResAuto", false);
+                    }
             }
             catch { }
             try
             {
                 Registry.CurrentUser.DeleteSubKeyTree(Info.RegKey, false);
+                Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\ResPilot", false);
+                Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Delta" + "ResAuto", false);
             }
             catch { }
         }

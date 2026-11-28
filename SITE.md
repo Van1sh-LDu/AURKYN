@@ -1,4 +1,4 @@
-# ResPilot 网站维护
+# AURKYN 网站维护
 
 网站源文件在 `docs/`，入口是 `docs/index.html`。GitHub Pages 直接从这个目录发布，没有构建步骤。
 
@@ -12,7 +12,7 @@ git push
 
 推送到 `main` 后，GitHub Pages 会自动重新构建。
 
-线上地址：`https://van1sh-ldu.github.io/ResPilot/`
+线上地址：`https://van1sh-ldu.github.io/AURKYN/`
 
 ## 本地预览
 
@@ -27,7 +27,7 @@ python -m http.server 8080
 
 使用 CounterAPI，不需要账号：
 
-- 页面浏览：`https://counterapi.com/stats/van1sh-ldu.github.io/view/respilot`
+- 页面浏览：`https://counterapi.com/stats/van1sh-ldu.github.io/view/AURKYN`
 - 安装版下载点击：把最后一段换成 `download/setup`
 - 免安装版下载点击：把最后一段换成 `download/portable`
 

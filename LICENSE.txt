@@ -1,8 +1,8 @@
-# ResPilot Proprietary License
+# AURKYN Proprietary License
 
 Copyright (c) 2026 冷渡-Van1sh. All rights reserved.
 
-ResPilot, including its source code, documentation, visual assets, icons, screenshots, and release packages (the "Software"), is a proprietary work of the copyright holder.
+AURKYN, including its source code, documentation, visual assets, icons, screenshots, and release packages (the "Software"), is a proprietary work of the copyright holder.
 
 ## 1. Limited permission
 
@@ -19,11 +19,11 @@ You may not:
 - fork, republish, redistribute, sublicense, sell, rent, lease, or otherwise make the Software available to third parties;
 - use the Software, in whole or in part, for commercial purposes;
 - remove or alter any copyright, attribution, or proprietary notice;
-- use the ResPilot name, logo, icon, or other brand assets in a way that suggests endorsement, affiliation, or an official fork.
+- use the AURKYN name, logo, icon, or other brand assets in a way that suggests endorsement, affiliation, or an official fork.
 
 ## 3. Trademarks
 
-No trademark or brand license is granted. The ResPilot name and visual identity remain the property of the copyright holder.
+No trademark or brand license is granted. The AURKYN name and visual identity remain the property of the copyright holder.
 
 ## 4. Third-party components
 

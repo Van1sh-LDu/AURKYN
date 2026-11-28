@@ -15,14 +15,14 @@ namespace DeltaResSetup
 {
     static class Info
     {
-        public const string AppName = "ResPilot";
-        public const string Version = "1.4.0";
+        public const string AppName = "AURKYN";
+        public const string Version = "1.4.1";
         public const string Publisher = "冷渡-Van1sh";
-        public const string ExeName = "ResPilot.exe";
+        public const string ExeName = "AURKYN.exe";
         public const string UninstallName = "uninstall.exe";
-        public const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ResPilot";
-        public const string RunValue = "ResPilot";
-        public const string LogPath = @"%TEMP%\ResPilot_setup.log";
+        public const string RegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\AURKYN";
+        public const string RunValue = "AURKYN";
+        public const string LogPath = @"%TEMP%\AURKYN_setup.log";
     }
 
     static class Res
@@ -114,12 +114,12 @@ namespace DeltaResSetup
         public static string DefaultDir()
         {
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                @"Programs\ResPilot");
+                @"Programs\AURKYN");
         }
 
         public static string CfgDir()
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ResPilot");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AURKYN");
         }
 
         public static void Log(string text)
@@ -136,7 +136,7 @@ namespace DeltaResSetup
         {
             try
             {
-                string[] names = new string[] { "ResPilot", "自动检测分辨率" };
+                string[] names = new string[] { "AURKYN", "ResPilot", "自动检测分辨率" };
                 for (int n = 0; n < names.Length; n++)
                 {
                     Process[] ps = Process.GetProcessesByName(names[n]);
@@ -144,6 +144,38 @@ namespace DeltaResSetup
                     {
                         try { ps[i].Kill(); ps[i].WaitForExit(3000); } catch { }
                     }
+                }
+            }
+            catch { }
+        }
+
+        public static void BackUpLegacyConfig()
+        {
+            try
+            {
+                string cfg = CfgDir();
+                if (File.Exists(Path.Combine(cfg, "settings.ini"))) return;
+                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                string[] oldNames = new string[] { "ResPilot", "Delta" + "ResAuto" };
+                for (int i = 0; i < oldNames.Length; i++)
+                {
+                    string old = Path.Combine(local, oldNames[i]);
+                    if (!Directory.Exists(old)) continue;
+                    Directory.CreateDirectory(cfg);
+                    foreach (string name in new string[] { "settings.ini", "settings.ini.bak", "show.flag" })
+                    {
+                        string src = Path.Combine(old, name);
+                        if (File.Exists(src)) File.Copy(src, Path.Combine(cfg, name), true);
+                    }
+                    string oldBackup = Path.Combine(old, "backup");
+                    string newBackup = Path.Combine(cfg, "backup");
+                    if (Directory.Exists(oldBackup))
+                    {
+                        Directory.CreateDirectory(newBackup);
+                        foreach (string src in Directory.GetFiles(oldBackup, "*.ini"))
+                            File.Copy(src, Path.Combine(newBackup, Path.GetFileName(src)), true);
+                    }
+                    break;
                 }
             }
             catch { }
@@ -234,7 +266,7 @@ namespace DeltaResSetup
 
         public static string StartLink()
         {
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "ResPilot", Info.AppName + ".lnk");
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "AURKYN", Info.AppName + ".lnk");
         }
 
         public static void MakeLink(string lnk, string target, string desc)
@@ -257,10 +289,22 @@ namespace DeltaResSetup
         public static void Shortcuts(string dir, bool on)
         {
             string exe = Path.Combine(dir, Info.ExeName);
+            string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+            foreach (string old in new string[] { "ResPilot", "Delta" + "ResAuto", "自动检测分辨率" })
+            {
+                try { File.Delete(Path.Combine(desk, old + ".lnk")); } catch { }
+                try
+                {
+                    string d = Path.Combine(programs, old);
+                    if (Directory.Exists(d)) Directory.Delete(d, true);
+                }
+                catch { }
+            }
             if (on)
             {
-                MakeLink(DeskLink(), exe, "桌面分辨率自动切换");
-                MakeLink(StartLink(), exe, "桌面分辨率自动切换");
+                MakeLink(DeskLink(), exe, "游戏分辨率自动切换");
+                MakeLink(StartLink(), exe, "游戏分辨率自动切换");
             }
             else
             {
@@ -283,6 +327,7 @@ namespace DeltaResSetup
                     if (k == null) return;
                     if (on) k.SetValue(Info.RunValue, "\"" + Path.Combine(dir, Info.ExeName) + "\" --bg");
                     else k.DeleteValue(Info.RunValue, false);
+                    k.DeleteValue("ResPilot", false);
                     k.DeleteValue("Delta" + "ResAuto", false);
                 }
             }
@@ -300,6 +345,7 @@ namespace DeltaResSetup
                     if (File.Exists(f)) size += new FileInfo(f).Length;
                 }
                 try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Delta" + "ResAuto", false); } catch { }
+                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\ResPilot", false); } catch { }
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(Info.RegKey))
                 {
                     k.SetValue("DisplayName", Info.AppName);
@@ -328,6 +374,7 @@ namespace DeltaResSetup
                 System.Threading.Thread.Sleep(300);
 
                 if (step != null) step(12, "备份现有配置…");
+                BackUpLegacyConfig();
                 BackupConfig();
 
                 if (step != null) step(22, "校验安装包文件完整性…");
@@ -820,7 +867,7 @@ namespace DeltaResSetup
 
             if (phase != "done" && phase != "error")
             {
-                TextRenderer.DrawText(g, "桌面分辨率自动切换 · 安装前校验文件完整性，安装中自动备份配置",
+                TextRenderer.DrawText(g, "游戏分辨率自动切换 · 安装前校验文件完整性，安装中自动备份配置",
                     Ui.F(9f, FontStyle.Regular), new Rectangle(Ui.Z(28), Ui.Z(70), Ui.Z(480), Ui.Z(22)), Ui.Dim,
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
 
