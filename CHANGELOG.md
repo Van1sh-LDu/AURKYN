@@ -5,15 +5,7 @@
 - 许可证改为 **MIT License**
 - 安装包内 `LICENSE.txt`、安装说明、安装器署名同步 MIT 表述
 - 官网改为“开源仓库”，README、CONTRIBUTING、COPYRIGHT、THIRD_PARTY_NOTICES 同步更新
-- 版本号更新为 v1.4.2；功能与 v1.4.1 一致
-
-## 1.4.1（2026-11-29）
-
-- 产品、窗口、程序文件、安装包、卸载项、开机启动项与仓库统一更名为 **AURKYN**
-- 安装目录改为 `%LOCALAPPDATA%\Programs\AURKYN`，数据目录改为 `%LOCALAPPDATA%\AURKYN`
-- 首次启动自动迁移旧版本配置；安装与卸载清理旧进程、旧快捷方式、旧开机启动项和旧卸载项
-- 移除内嵌 MiSans 字体，改用 Windows 系统字体；安装包体积下降
-- 修复网站品牌、介绍、下载链接与版本号，统一为 AURKYN / v1.4.1
+- 版本号更新为 v1.4.2；功能与上一版本一致
 
 ## 1.4.0（2026-11-24）
 

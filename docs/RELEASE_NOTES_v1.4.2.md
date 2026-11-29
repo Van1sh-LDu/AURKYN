@@ -29,7 +29,7 @@ dd866973d73af41cb8623b2845b3ead05d818dad3e87200717c156b6d39a580e *AURKYN_v1.4.2_
 - 安装目录内 `LICENSE.txt`、`README.txt` 同步 MIT 表述
 - 官网“开源仓库”区块、README、CONTRIBUTING、COPYRIGHT、THIRD_PARTY_NOTICES 同步更新
 - GitHub 仓库许可证识别应显示为 MIT
-- 功能与 v1.4.1 一致，版本号更新为 v1.4.2
+- 功能与上一版本一致，版本号更新为 v1.4.2
 
 ## 系统要求
 
