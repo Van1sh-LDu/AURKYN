@@ -1,6 +1,6 @@
 # 参与 AURKYN
 
-AURKYN 是专有软件。仓库公开代码用于查看和安全审计，不接受 Fork、代码修改、二次开发或再发布。请通过 Issue 反馈问题，不要提交 PR。
+AURKYN 以 MIT License 开源，欢迎 Issue、Fork 和 PR。
 
 ## 报告问题
 
@@ -15,10 +15,25 @@ AURKYN 是专有软件。仓库公开代码用于查看和安全审计，不接�
 
 不要在公开 Issue 里贴完整配置、账号信息或带有个人路径的截图。
 
-## 安全审计
+## 提交 PR
 
-如果发现安全问题，请不要公开利用细节；先通过仓库 Issue 说明影响范围，作者会联系你确认复现方式。
+1. Fork 仓库，从 `main` 切一个分支。
+2. 改完后在 Windows 上运行构建：
 
-## 许可
+   ```powershell
+   pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\build.ps1
+   ```
 
-查看源码、构建未修改版本仅限个人非商业用途；不得分发构建产物。完整条款见 [`LICENSE.txt`](LICENSE.txt)。
+3. 至少测试：安装 / 便携版启动、进游戏切换、退出恢复、手动“立即恢复桌面分辨率”、卸载。
+4. 在 PR 描述里写清楚测试环境（Windows 版本、显卡、显示器、游戏）。
+
+## 代码约定
+
+- 主程序保持单文件 WinForms，不引入第三方 NuGet 包；需要加依赖先开 Issue 讨论。
+- 分辨率切换只走 `ChangeDisplaySettingsEx`，不要改成注册表硬写或模拟点击。
+- 界面文案保持现有中文风格；新增设置项要同步 `settings.example.ini` 和 README。
+- P/Invoke 结构体字段顺序不要随意调整，改之前先核对 Windows SDK 定义。
+
+## 贡献授权
+
+提交 PR 即表示同意你的贡献按本项目 [MIT License](LICENSE.txt) 授权并入项目。请只提交你有权授权的代码或素材；第三方资源需在 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 中注明来源和许可证。

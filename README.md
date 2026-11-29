@@ -8,7 +8,7 @@ Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上
 
 ![AURKYN 米白主题](docs/screenshot-cream-v2.png)
 
-**官网**：[van1sh-ldu.github.io/AURKYN](https://van1sh-ldu.github.io/AURKYN/) · **下载**：[最新 Release](../../releases/latest) · **反馈**：[GitHub Issues](../../issues) · **版权**：[保留所有权利](COPYRIGHT.md)
+**官网**：[van1sh-ldu.github.io/AURKYN](https://van1sh-ldu.github.io/AURKYN/) · **下载**：[最新 Release](../../releases/latest) · **反馈**：[GitHub Issues](../../issues) · **许可**：[MIT](LICENSE.txt)
 
 ## 适合谁
 
@@ -35,11 +35,11 @@ Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上
 
 | 文件 | 用途 |
 | --- | --- |
-| `AURKYN_v1.4.1_setup.exe` | 安装版，双击安装，默认装到 `%LOCALAPPDATA%\Programs\AURKYN`，不需要管理员权限 |
-| `AURKYN_v1.4.1_portable.exe` | 便携版，免安装，直接运行 |
+| `AURKYN_v1.4.2_setup.exe` | 安装版，双击安装，默认装到 `%LOCALAPPDATA%\Programs\AURKYN`，不需要管理员权限 |
+| `AURKYN_v1.4.2_portable.exe` | 便携版，免安装，直接运行 |
 | `SHA256SUMS.txt` | 发布包 SHA256，下载后可核对 |
 
-> 当前 Release 使用 ASCII 文件名；安装包未做代码签名，首次运行可能触发 Windows SmartScreen。介意的话可以按许可条款用未修改源码自行构建（仅限个人非商业、不得分发），或核对 SHA256 后再运行。
+> 当前 Release 使用 ASCII 文件名；安装包未做代码签名，首次运行可能触发 Windows SmartScreen。也可以按 MIT 许可自行构建，或核对 SHA256 后再运行。
 
 ## 快速开始
 
@@ -112,7 +112,7 @@ crash.log             崩溃日志（发生才生成）
 静默参数：
 
 ```text
-AURKYN_v1.4.1_setup.exe /S /D=C:\Path /NOSHORTCUT /NOAUTOSTART /NORUN
+AURKYN_v1.4.2_setup.exe /S /D=C:\Path /NOSHORTCUT /NOAUTOSTART /NORUN
 uninstall.exe /S [/DELCONFIG]
 ```
 
@@ -153,16 +153,16 @@ settings.example.ini     配置示例
 
 ## 第三方资源
 
-主程序使用 Windows 自带字体，不随安装包分发第三方字体文件；仓库 `res\` 下只有图标和背景图。本项目许可证只覆盖本项目代码，不覆盖这些资源；使用与再分发前请阅读 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+主程序使用 Windows 自带字体，不随安装包分发第三方字体文件；仓库 `res\` 下只有图标和背景图。项目代码、文档和原创界面资源以 MIT License 发布；第三方资源如有单独条款，见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## 参与
 
 - 遇到问题先开 [Issue](../../issues)，附 Windows 版本、显卡/显示器、游戏名和复现步骤。
 - 软件右下角和托盘菜单也提供 GitHub Issues 入口。
-- 欢迎通过 Issue 反馈缺陷；未经书面许可，不接受代码修改、分叉、二次开发、再发布或商用。
+- 欢迎提交 Issue、Fork、PR、二次开发与再发布；请保留版权声明和 MIT 许可声明，修改版不要冒充官方版本。
 - 作者：冷渡-Van1sh
 
-## 版权与授权
+## 版权与许可
 
-[保留所有权利](COPYRIGHT.md) · [许可条款](LICENSE.txt) © 2026 冷渡-Van1sh
+[MIT License](LICENSE.txt) · [版权与许可说明](COPYRIGHT.md) © 2026 冷渡-Van1sh
 
