@@ -9,7 +9,8 @@ AURKYN, including its source code, documentation, visual assets, icons, screensh
 Subject to this license, you may:
 
 - download and run the official, unmodified release binaries for personal, non-commercial use;
-- view the source code published in this repository for reference and security review.
+- view the source code published in this repository for reference and security review;
+- build the unmodified source for personal, non-commercial use, provided you do not distribute the build.
 
 ## 2. Prohibited without prior written permission
 
@@ -39,6 +40,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## 7. Version scope
 
-This license applies to versions and distributions released on or after 2026-11-26. Copies of earlier versions that were released under the MIT License remain under the MIT License for those copies; this change is not retroactive.
+This license applies to versions and distributions released on or after 2026-11-26. Earlier releases remain governed by the license terms distributed with those releases; this change is not retroactive.
 
 For permission requests, contact the author through the repository's issue tracker.
