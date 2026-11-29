@@ -6,7 +6,7 @@ Windows 10/11 游戏分辨率自动切换工具，面向原生 4K、2K 及以上
 
 **[打开 AURKYN 官网 →](https://van1sh-ldu.github.io/AURKYN/)** — 功能说明、真实界面截图与下载入口。
 
-![AURKYN 米白主题](docs/screenshot-cream.png)
+![AURKYN 米白主题](docs/screenshot-cream-v2.png)
 
 **官网**：[van1sh-ldu.github.io/AURKYN](https://van1sh-ldu.github.io/AURKYN/) · **下载**：[最新 Release](../../releases/latest) · **反馈**：[GitHub Issues](../../issues) · **版权**：[保留所有权利](COPYRIGHT.md)
 
@@ -165,3 +165,4 @@ settings.example.ini     配置示例
 ## 版权与授权
 
 [保留所有权利](COPYRIGHT.md) · [许可条款](LICENSE.txt) © 2026 冷渡-Van1sh
+
