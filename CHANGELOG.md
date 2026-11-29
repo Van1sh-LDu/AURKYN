@@ -2,7 +2,7 @@
 
 ## 1.4.2（2026-11-29）
 
-- 许可证由专有许可改为 **MIT License**
+- 许可证改为 **MIT License**
 - 安装包内 `LICENSE.txt`、安装说明、安装器署名同步 MIT 表述
 - 官网改为“开源仓库”，README、CONTRIBUTING、COPYRIGHT、THIRD_PARTY_NOTICES 同步更新
 - 版本号更新为 v1.4.2；功能与 v1.4.1 一致
